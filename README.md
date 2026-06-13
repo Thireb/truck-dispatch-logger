@@ -64,3 +64,15 @@ python manage.py test trips.tests.test_hos_engine
 ```
 
 **GET** `/api/trips/{uuid}/` — retrieve a saved plan
+
+## Production
+
+| Component | Host | URL |
+|-----------|------|-----|
+| **Frontend** | [Vercel](https://vercel.com) | https://frontend-xi-snowy-77.vercel.app |
+| **Backend API** | [Render](https://render.com) | https://truck-dispatch-logger-api.onrender.com |
+
+The frontend reads `VITE_API_URL` at build time and calls the Render backend for trip planning.
+
+**Render cold starts:** The backend runs on Render's free tier, which spins down after inactivity. The first request after a idle period can take **30–60 seconds** to respond while the service wakes up. Subsequent requests are fast until it sleeps again.
+
